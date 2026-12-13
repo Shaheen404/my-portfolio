@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Surface ─────────────────────────────────────────────────────── */
+  --color-obsidian: #08090c;
+  --color-obsidian-raised: #0b0d11;
+  --color-obsidian-deep: #050609;
+
+  /* ── Ink ─────────────────────────────────────────────────────────── */
+  --color-ink: #f4f4f5;
+  --color-ink-muted: #a1a1aa;
+  --color-ink-faint: #6b6b76;
+
+  /* ── Accent: crimson-maroon ──────────────────────────────────────── */
+  --color-crimson-900: #7f1d1d;
+  --color-crimson-800: #991b1b;
+  --color-crimson-600: #dc2626;
+  --color-crimson-400: #f87171;
+
+  /* ── Accent: warm amber / gold ───────────────────────────────────── */
+  --color-amber-700: #b45309;
+  --color-amber-600: #d97706;
+  --color-amber-400: #fbbf24;
+
+  /* ── Glass ───────────────────────────────────────────────────────── */
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-strong: rgba(255, 255, 255, 0.055);
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(220, 38, 38, 0.3);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26262c;
+    border-radius: 99px;
+    border: 2px solid var(--color-obsidian-deep);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-crimson-900);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Glassmorphic card: 1px crisp hairline over a near-transparent fill. */
+  .glass {
+    background-color: var(--color-glass);
+    border: 1px solid var(--color-hairline);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+  }
+
+  /* Thin rule used between sections. */
+  .hairline {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-hairline-strong),
+      transparent
+    );
+  }
+
+  /* Faint engineering grid, used as a section backdrop. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .text-gradient-crimson {
+    background-image: linear-gradient(
+      100deg,
+      #f4f4f5 0%,
+      #f4f4f5 42%,
+      var(--color-crimson-400) 72%,
+      var(--color-amber-400) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+}
+
+@layer utilities {
+  .animate-pulse-status {
+    animation: pulse-status 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-status {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+    }
+    50% {
+      opacity: 0.75;
+      box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 44s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
 }

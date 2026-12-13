@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Muzammal Shaheen — Portfolio
 
-## Getting Started
+3D interactive cybersecurity portfolio. Next.js 16 (App Router) · TypeScript ·
+Tailwind CSS v4 · Framer Motion · React Three Fiber / drei.
 
-First, run the development server:
+## Before you deploy — 1 file to edit
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+`lib/contact.ts` holds four placeholder values. The career dossier contained no
+email address, LinkedIn URL, Intigriti handle or HTB profile, so none were
+invented:
+
+```ts
+email:      "REPLACE_ME@example.com"
+linkedin:   "https://www.linkedin.com/in/REPLACE-ME"
+intigriti:  "https://app.intigriti.com/researcher/profile/REPLACE-ME"
+hackthebox: "https://app.hackthebox.com/profile/REPLACE-ME"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Until they are replaced, those rows render as "Not yet configured" and their
+copy buttons are disabled — nothing breaks, but nothing is reachable either.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The inquiry form defaults to `formMode: "mailto"`, which needs no backend. To
+post to Formspree / Resend / a route handler instead, set `formMode: "endpoint"`
+and fill in `formEndpoint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Commands
 
-## Learn More
+```bash
+npm run dev     # http://localhost:3000
+npm run build   # production build — currently passes with 0 TS / 0 ESLint errors
+npm start       # serve the production build
+npx eslint .    # lint on its own (Next 16 no longer lints during build)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+vercel --prod
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Optionally set `NEXT_PUBLIC_SITE_URL` to the real domain so Open Graph and
+Twitter card image URLs resolve absolutely (it defaults to the
+`*.vercel.app` preview URL).
 
-## Deploy on Vercel
+## Where the content lives
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| File | Holds |
+| --- | --- |
+| `lib/data.ts` | Every fact on the page — roles, dates, CGPA, tools, certifications, the two sanitized findings. Single source of truth, transcribed from the dossier. |
+| `lib/contact.ts` | Contact channels and form mode. |
+| `app/globals.css` | Design tokens: obsidian surfaces, crimson/amber accents, glass and hairline values. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`buildYear` in `lib/data.ts` is a literal rather than `new Date()`, because
+Next 16 refuses an unstable current-time read during static prerendering.
+Bump it on the next yearly refresh.
+
+## 3D hero
+
+`components/three/ShieldVisual.tsx` probes for a WebGL context, reduced-motion
+preference and CPU core count **before** importing Three.js. Devices that fail
+the probe render `ShieldFallback.tsx` — a pure SVG shield that is present in the
+server HTML, so it paints on the first frame and the ~920 KB Three.js chunk is
+never fetched. Devices that pass get `ShieldScene.tsx`: three wireframe
+icosahedron shells, an amber core and a 46-node topology graph, tilting toward
+the cursor. It uses `meshBasicMaterial` only — no lights, no shadows, no
+post-processing — so it stays smooth on integrated GPUs.
+
+## Report sample
+
+The two findings in `lib/data.ts` are written from real engagement *patterns*,
+with hosts, tokens and customer data redacted. No client is identifiable and no
+NDA is implicated.
