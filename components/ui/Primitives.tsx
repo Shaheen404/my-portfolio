@@ -11,6 +11,13 @@ export function cn(...parts: Array<string | false | null | undefined>) {
 
 /* --------------------------------------------------------------- Reveal */
 
+/**
+ * Scroll-reveal wrapper. Opacity plus a small vertical shift only, so the
+ * compositor can handle it on the GPU and the 3D hero never drops frames.
+ *
+ * `amount: "some"` fires as soon as any part of the block enters the viewport,
+ * so sections taller than a phone screen can never stay stuck at opacity 0.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -24,16 +31,95 @@ export function Reveal({
 }) {
   const reduced = useReducedMotion();
 
+  if (reduced) {
+    /* Reduced motion: render the resting state immediately, no transform. */
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y }}
+      style={{ willChange: "transform, opacity" }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -8% 0px" }}
       transition={{
-        duration: reduced ? 0.25 : 0.62,
-        delay: reduced ? 0 : delay,
+        duration: 0.5,
+        delay,
         ease: [0.16, 1, 0.3, 1],
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ---------------------------------------------------------- RevealGroup */
+
+/**
+ * Reveals a row or grid of cards with a short stagger. Children are wrapped in
+ * `RevealItem`, which inherits the parent's in-view state, so one observer
+ * drives the whole group instead of one per card.
+ */
+export function RevealGroup({
+  children,
+  className,
+  stagger = 0.06,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  stagger?: number;
+  delay?: number;
+}) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: "some", margin: "0px 0px -8% 0px" }}
+      variants={{
+        hidden: {},
+        shown: { transition: { staggerChildren: stagger, delayChildren: delay } },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function RevealItem({
+  children,
+  className,
+  y = 14,
+}: {
+  children: ReactNode;
+  className?: string;
+  y?: number;
+}) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      className={className}
+      style={{ willChange: "transform, opacity" }}
+      variants={{
+        hidden: { opacity: 0, y },
+        shown: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+        },
       }}
     >
       {children}

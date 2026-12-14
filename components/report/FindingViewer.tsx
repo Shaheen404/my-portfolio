@@ -32,7 +32,7 @@ function CodeBlock({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      /* Clipboard unavailable (insecure context) — silently ignore. */
+      /* Clipboard unavailable (insecure context): silently ignore. */
     }
   };
 

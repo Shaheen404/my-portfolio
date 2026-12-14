@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  ACTION REQUIRED — replace the four placeholder values below before deploying.
+ *  ACTION REQUIRED: replace the four placeholder values below before deploying.
  *
  *  The career dossier did not contain an email address, LinkedIn URL, Intigriti
  *  handle or phone number, so nothing here has been invented from guesswork.
@@ -20,10 +20,10 @@ export const contact = {
   /**
    * Where the inquiry form submits.
    *
-   * "mailto"  — opens the visitor's mail client with the message pre-filled.
+   * "mailto"   opens the visitor's mail client with the message pre-filled.
    *             Works with zero backend; the default so the site is useful the
    *             moment it is deployed.
-   * "endpoint"— POSTs JSON to `formEndpoint` (Formspree, Resend route, etc.).
+   * "endpoint" POSTs JSON to `formEndpoint` (Formspree, Resend route, etc.).
    */
   formMode: "mailto" as "mailto" | "endpoint",
   formEndpoint: "",

@@ -4,7 +4,7 @@
  * Interactive security-topology shield.
  *
  * Deliberately cheap: three low-poly wireframe shells plus one points cloud,
- * all sharing basic materials. No lights, no shadows, no post-processing —
+ * all sharing basic materials. No lights, no shadows, no post-processing,
  * it renders in a couple of draw calls and stays smooth on integrated GPUs.
  */
 
@@ -127,7 +127,7 @@ function Topology() {
 
   return (
     <group ref={group} scale={scale}>
-      {/* Outer shell — the "perimeter" */}
+      {/* Outer shell: the "perimeter" */}
       <mesh>
         <icosahedronGeometry args={[2.55, 1]} />
         <meshBasicMaterial
@@ -138,7 +138,7 @@ function Topology() {
         />
       </mesh>
 
-      {/* Mid shell — slightly brighter, counter-rotating */}
+      {/* Mid shell: slightly brighter, counter-rotating */}
       <mesh ref={inner}>
         <icosahedronGeometry args={[1.72, 2]} />
         <meshBasicMaterial
@@ -149,7 +149,7 @@ function Topology() {
         />
       </mesh>
 
-      {/* Core — solid matte, reads as the protected asset */}
+      {/* Core: solid matte, reads as the protected asset */}
       <mesh>
         <icosahedronGeometry args={[0.52, 1]} />
         <meshBasicMaterial color={AMBER} transparent opacity={0.62} />

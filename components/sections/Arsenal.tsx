@@ -10,7 +10,15 @@ import {
   tools,
   type ToolCategory,
 } from "@/lib/data";
-import { cn, GlassCard, Pill, Reveal, Section } from "@/components/ui/Primitives";
+import {
+  cn,
+  GlassCard,
+  Pill,
+  Reveal,
+  RevealGroup,
+  RevealItem,
+  Section,
+} from "@/components/ui/Primitives";
 
 type Filter = ToolCategory | "All";
 
@@ -37,26 +45,24 @@ export default function Arsenal() {
           <span className="text-ink-faint">Filter by discipline.</span>
         </>
       }
-      lead="Tooling is only half of it — the other half is the methodology that decides which tool to point where. Below is the working set, plus the credentials backing it."
+      lead="Tooling is only half of it. The other half is the methodology that decides which tool to point where, across all five scopes: network, mobile (Android & iOS), web, API, and cloud with Microsoft 365. Below is the working set, plus the credentials backing it."
     >
       {/* ── Domains ─────────────────────────────────────────────── */}
-      <Reveal>
-        <div className="mb-12 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-5">
-          {domains.map((domain) => (
-            <div
-              key={domain.title}
-              className="group bg-obsidian px-4 py-5 transition-colors duration-300 hover:bg-obsidian-raised"
-            >
-              <h4 className="text-[0.84rem] font-semibold leading-snug text-ink">
-                {domain.title}
-              </h4>
-              <p className="mt-2 text-[0.74rem] leading-relaxed text-ink-faint">
-                {domain.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Reveal>
+      <RevealGroup className="mb-12 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
+        {domains.map((domain) => (
+          <RevealItem
+            key={domain.title}
+            className="group bg-obsidian px-4 py-5 transition-colors duration-300 hover:bg-obsidian-raised"
+          >
+            <h4 className="text-[0.84rem] font-semibold leading-snug text-ink">
+              {domain.title}
+            </h4>
+            <p className="mt-2 text-[0.74rem] leading-relaxed text-ink-faint">
+              {domain.body}
+            </p>
+          </RevealItem>
+        ))}
+      </RevealGroup>
 
       {/* ── Tool filter ─────────────────────────────────────────── */}
       <Reveal delay={0.05}>
@@ -183,11 +189,12 @@ export default function Arsenal() {
             <p className="eyebrow">Completed Certifications</p>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <RevealGroup className="grid gap-3 sm:grid-cols-2">
             {featured
               .filter((c) => c.status === "completed")
               .map((cert) => (
-                <GlassCard key={cert.name} className="p-5" hover>
+                <RevealItem key={cert.name} className="h-full">
+                <GlassCard className="h-full p-5" hover>
                   <div className="flex items-start justify-between gap-3">
                     <h4 className="text-[0.88rem] font-semibold leading-snug text-ink">
                       {cert.name}
@@ -205,12 +212,13 @@ export default function Arsenal() {
                     </p>
                   )}
                 </GlassCard>
+                </RevealItem>
               ))}
-          </div>
+          </RevealGroup>
 
-          <div className="mt-3 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup className="mt-3 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
             {rest.map((cert) => (
-              <div key={cert.name} className="bg-obsidian px-4 py-4">
+              <RevealItem key={cert.name} className="bg-obsidian px-4 py-4">
                 <h5 className="text-[0.8rem] font-medium leading-snug text-ink-muted">
                   {cert.name}
                 </h5>
@@ -220,17 +228,18 @@ export default function Arsenal() {
                 <p className="mt-1 font-mono text-[0.62rem] text-ink-faint/80">
                   {cert.issued}
                 </p>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </Reveal>
 
       {/* ── Platforms ───────────────────────────────────────────── */}
       <Reveal delay={0.12}>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <RevealGroup className="mt-10 grid gap-3 sm:grid-cols-2">
           {platforms.map((platform) => (
-            <GlassCard key={platform.name} className="flex items-center gap-4 p-5" hover>
+            <RevealItem key={platform.name} className="h-full">
+            <GlassCard className="flex h-full items-center gap-4 p-5" hover>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-crimson-800/50 bg-crimson-900/15 font-mono text-[0.7rem] font-bold text-crimson-400">
                 {platform.name === "Intigriti" ? "IN" : "HTB"}
               </span>
@@ -243,8 +252,9 @@ export default function Arsenal() {
                 </p>
               </div>
             </GlassCard>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </Reveal>
     </Section>
   );

@@ -4,30 +4,31 @@
  */
 
 /**
- * Static so the page prerenders fully — Next refuses an unstable `new Date()`
+ * Static so the page prerenders fully. Next refuses an unstable `new Date()`
  * during static generation. Bump on the next yearly refresh.
  */
 export const buildYear = "2026";
 
 export const profile = {
   name: "Muhammad Muzammal Shaheen",
-  headline: "Senior Penetration Tester — Web, API & Android VAPT",
+  headline:
+    "Senior Penetration Tester | Network, Mobile (Android & iOS), Web, API and Cloud / MS 365 VAPT",
   subheadline:
     "2+ years of hands-on offensive security experience, promoted from Cybersecurity Intern to Senior Penetration Tester, backed by a 3.96/4.00 CGPA in Computer Science.",
-  location: "Rawalpindi / Islamabad, Pakistan — Open to Remote Worldwide",
+  location: "Rawalpindi / Islamabad, Pakistan. Open to Remote Worldwide",
   availability:
     "Asynchronous / Flexible Remote Hours (Late Evenings PKT & Sundays)",
   status: "Available for Remote Contract & Scoped VAPT Audits",
   targetRoles:
     "Remote Part-Time / Contract Penetration Tester · Application & API Security Analyst · VAPT Consultant",
   summary:
-    "Senior Penetration Tester with 2+ years of hands-on offensive security experience (September 2024 – Present) leading Vulnerability Assessment and Penetration Testing (VAPT) engagements across web applications, REST APIs, Android mobile applications, network infrastructure, and cloud environments. Experienced in identifying complex business logic flaws, broken access controls (IDOR/BOLA/BFLA), and authentication bypasses, and delivering executive-ready remediation reports.",
+    "Senior Penetration Tester with 2+ years of hands-on offensive security experience (September 2024 to Present) leading Vulnerability Assessment and Penetration Testing (VAPT) engagements across five core scopes: network infrastructure, mobile applications on both Android and iOS, web applications, REST and GraphQL APIs, and cloud with Microsoft 365 tenant security. Experienced in identifying complex business logic flaws, broken access controls (IDOR/BOLA/BFLA), authentication bypasses and identity misconfigurations, and delivering executive-ready remediation reports.",
 } as const;
 
 export const stats = [
-  { value: "2+", label: "Years Offensive Security", sub: "Sep 2024 – Present" },
+  { value: "2+", label: "Years Offensive Security", sub: "Sep 2024 to Present" },
+  { value: "5", label: "Core VAPT Scopes", sub: "Network, Mobile, Web, API, Cloud" },
   { value: "3.96", label: "CGPA / 4.00", sub: "BS Computer Science" },
-  { value: "3", label: "Role Promotions", sub: "Intern → L0 → Senior" },
   { value: "14/28", label: "HTB CPTS Modules", sub: "In progress, Dec 2026" },
 ] as const;
 
@@ -49,7 +50,7 @@ export const timeline: TimelineEntry[] = [
     id: "intern",
     role: "Cybersecurity Intern",
     org: "Zerox Innovation Pvt. Ltd.",
-    period: "Sep 2024 – Feb 2025",
+    period: "Sep 2024 to Feb 2025",
     kind: "work",
     level: "Entry",
     summary:
@@ -65,13 +66,13 @@ export const timeline: TimelineEntry[] = [
     id: "l0",
     role: "L0 Junior Penetration Tester",
     org: "Zerox Innovation Pvt. Ltd.",
-    period: "Feb 2025 – Feb 2026",
+    period: "Feb 2025 to Feb 2026",
     kind: "work",
     level: "Operator",
     summary:
-      "Executed full-scope web, API, and Android VAPT engagements, manual exploitation, and client remediation verification.",
+      "Executed full-scope network, mobile, web and API VAPT engagements, manual exploitation, and client remediation verification.",
     points: [
-      "Owned full-scope web, REST API and Android VAPT engagements end to end.",
+      "Owned full-scope network, web, REST API and Android VAPT engagements end to end.",
       "Moved past automated scanning into manual exploitation of access-control and logic flaws.",
       "Built reproducible Proof-of-Concept chains under responsible disclosure standards.",
       "Ran client remediation verification re-tests and signed off on closed findings.",
@@ -87,8 +88,8 @@ export const timeline: TimelineEntry[] = [
     summary:
       "Lead end-to-end penetration testing engagements, mentor junior testers, refine internal testing methodologies, and conduct oral/written technical evaluations.",
     points: [
-      "Lead black-box, gray-box and white-box VAPT across web, Android (SAST & DAST), REST APIs, network infrastructure and cloud environments.",
-      "Identify high-impact issues: business logic flaws, IDOR / BOLA / BFLA, authentication and session flaws, SQLi, XSS, SSTI, SSRF, and insecure configurations.",
+      "Lead black-box, gray-box and white-box VAPT across network infrastructure, Android and iOS mobile apps (SAST & DAST), web applications, REST / GraphQL APIs, and cloud with Microsoft 365 tenants.",
+      "Identify high-impact issues: business logic flaws, IDOR / BOLA / BFLA, authentication and session flaws, SQLi, XSS, SSTI, SSRF, weak Conditional Access policies, and insecure configurations.",
       "Perform controlled exploitation and develop clear PoC chains that demonstrate real-world business impact.",
       "Produce structured VAPT reports with executive summaries, CVSS risk ratings, attack narratives and developer-ready remediation guidance.",
       "Standardize internal VAPT checklists and testing workflows to improve coverage and turnaround speed.",
@@ -101,7 +102,7 @@ export const education = {
   degree: "Bachelor of Science in Computer Science (BSCS)",
   institution: "National University of Modern Languages (NUML)",
   campus: "Rawalpindi (Lalkurti) Campus",
-  period: "September 2023 – June 2027",
+  period: "September 2023 to June 2027",
   status: "Currently in 7th Semester",
   cgpa: "3.96 / 4.00",
   coursework: [
@@ -124,78 +125,93 @@ export type Service = {
   id: string;
   title: string;
   tagline: string;
-  icon: "web" | "api" | "android" | "network";
+  icon: "network" | "mobile" | "web" | "api" | "cloud";
   coverage: string[];
   toolchain: string[];
 };
 
 export const services: Service[] = [
   {
+    id: "network",
+    title: "Network VAPT",
+    tagline: "External and internal exposure, mapped, exploited and proven.",
+    icon: "network",
+    coverage: [
+      "External and internal network infrastructure enumeration",
+      "Network segmentation and firewall rule validation",
+      "Open services, exposed management interfaces and default credentials",
+      "SSL/TLS posture: weak ciphers, protocol downgrade, certificate hygiene",
+      "Host hardening review and credentialed vulnerability validation",
+      "Active Directory security and privilege escalation paths",
+    ],
+    toolchain: ["Nmap", "Nessus", "Netcat", "testssl.sh", "sslscan", "CrackMapExec"],
+  },
+  {
+    id: "mobile",
+    title: "Mobile VAPT (Android & iOS)",
+    tagline: "Static and dynamic testing across both mobile platforms.",
+    icon: "mobile",
+    coverage: [
+      "Static Application Security Testing (SAST) of decompiled Android and iOS source",
+      "Dynamic Application Security Testing (DAST) on rooted devices, jailbroken devices and emulators",
+      "Binary inspection: APK and IPA unpacking, reverse engineering, hardcoded secrets",
+      "SSL pinning bypass plus root and jailbreak detection bypass",
+      "Insecure local data storage, keychain / SharedPreferences and IPC exposure",
+      "API and traffic interception against the mobile backend",
+    ],
+    toolchain: ["Frida", "Objection", "JADX", "Apktool", "MobSF", "mitmproxy", "ADB"],
+  },
+  {
     id: "web",
-    title: "Web Application Pentesting",
+    title: "Web VAPT",
     tagline: "OWASP Top 10 plus the logic flaws scanners never reach.",
     icon: "web",
     coverage: [
-      "Business logic flaws & workflow abuse",
-      "Broken access control (IDOR, horizontal & vertical privilege escalation)",
-      "Authentication & session management weaknesses",
+      "Full OWASP Top 10 coverage across the application surface",
+      "Authentication and session management flaws",
+      "Access control testing: IDOR, horizontal and vertical privilege escalation",
+      "Business logic flaws and workflow abuse",
       "SQL Injection, XSS, SSTI, SSRF, CSRF",
-      "File upload & insecure deserialization flaws",
-      "Security misconfiguration & sensitive data exposure",
+      "File upload, insecure deserialization and sensitive data exposure",
     ],
     toolchain: ["Burp Suite Pro", "OWASP ZAP", "SQLmap", "Ghauri", "ffuf", "Nuclei"],
   },
   {
     id: "api",
-    title: "REST & GraphQL API Security",
-    tagline: "Full OWASP API Security Top 10 coverage, object by object.",
+    title: "API VAPT",
+    tagline: "REST and GraphQL, tested object by object and function by function.",
     icon: "api",
     coverage: [
-      "BOLA / BOPLA / BFLA object & function level authorization testing",
-      "JWT vulnerabilities: alg confusion, weak secrets, claim tampering",
-      "Mass assignment & excessive data exposure",
-      "Rate limiting, resource consumption & abuse controls",
-      "GraphQL introspection, batching & nested-query abuse",
-      "REST API fuzzing against undocumented endpoints",
+      "Full OWASP API Security Top 10 coverage",
+      "BOLA / IDOR object level authorization testing",
+      "BFLA and BOPLA function and property level authorization testing",
+      "Token and auth flaws: JWT alg confusion, weak secrets, claim tampering",
+      "Rate limiting, resource consumption and abuse controls",
+      "GraphQL introspection, batching and nested-query abuse, REST endpoint fuzzing",
     ],
     toolchain: ["Burp Suite Pro", "Postman", "ffuf", "Nuclei", "ParamSpider", "Python"],
   },
   {
-    id: "android",
-    title: "Android Mobile Security",
-    tagline: "SAST + DAST with live runtime instrumentation.",
-    icon: "android",
+    id: "cloud",
+    title: "Cloud & MS 365 Security Assessment",
+    tagline: "Tenant posture, identity policy and cloud misconfiguration review.",
+    icon: "cloud",
     coverage: [
-      "Static Application Security Testing (SAST) of decompiled source",
-      "Dynamic Application Security Testing (DAST) on instrumented devices",
-      "APK decompilation & reverse engineering",
-      "SSL pinning & root detection bypass",
-      "Insecure data storage & IPC / exported component analysis",
-      "Hardcoded secrets, backup flags & debug surface review",
+      "Microsoft 365 tenant security posture review",
+      "Entra ID (Azure AD) identity, role and application consent review",
+      "MFA coverage and Conditional Access policy gap analysis",
+      "SharePoint, OneDrive and Exchange permission and sharing exposure",
+      "Cloud security misconfigurations across storage, IAM and network controls",
+      "Logging, alerting and administrative access hygiene",
     ],
-    toolchain: ["Frida", "Objection", "JADX", "Apktool", "MobSF", "mitmproxy", "ADB"],
-  },
-  {
-    id: "network",
-    title: "Network & Cloud VAPT",
-    tagline: "External and internal exposure, mapped and proven.",
-    icon: "network",
-    coverage: [
-      "External & internal network enumeration",
-      "Service exploitation & credentialed vulnerability validation",
-      "SSL/TLS misconfiguration auditing",
-      "Active Directory & privilege escalation fundamentals",
-      "Cloud environment configuration review",
-      "Segmentation and exposed-management-interface checks",
-    ],
-    toolchain: ["Nmap", "Nessus", "Netcat", "testssl.sh", "sslscan", "OpenSSL"],
+    toolchain: ["ScubaGear", "Microsoft Secure Score", "ROADrecon", "AzureHound", "ScoutSuite", "PowerShell"],
   },
 ];
 
 export const deliverables = [
   {
     title: "Executive Summary",
-    body: "Non-technical risk narrative for leadership: what is exposed, what it costs, what to fix first.",
+    body: "Non-technical risk narrative for leadership: what is exposed, what it costs, and what to fix first.",
   },
   {
     title: "CVSS v3.1 / 4.0 Risk Scoring",
@@ -243,7 +259,7 @@ export const findings: Finding[] = [
     severity: "Critical",
     cvss: "9.1",
     vector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-    category: "API1:2023 — Broken Object Level Authorization",
+    category: "API1:2023 | Broken Object Level Authorization",
     asset: "REST API · /api/v2/invoices/{invoiceId}",
     summary:
       "The invoice retrieval endpoint authenticates the bearer token but never verifies that the requesting tenant owns the referenced invoiceId. Any authenticated low-privilege user can enumerate sequential identifiers and read, and in the PATCH variant modify, invoice records belonging to other tenants.",
@@ -272,7 +288,7 @@ export const findings: Finding[] = [
       {
         label: "Confirm scale with Burp Intruder",
         detail:
-          "Sniper payload over the identifier range 47000–48200 returned 1,148 unique 200 responses across at least 37 distinct tenant identifiers.",
+          "Sniper payload over the identifier range 47000 to 48200 returned 1,148 unique 200 responses across at least 37 distinct tenant identifiers.",
       },
       {
         label: "Verify write impact",
@@ -303,13 +319,13 @@ X-Tenant-Id: 90427                 <-- tenant B, NOT the caller
     remediation:
       "Enforce object ownership at the data-access layer, not in the controller. Scope every query by the authenticated principal's tenant identifier derived from the validated token, never from a client-supplied parameter. Replace sequential integer identifiers with unguessable UUIDv4 values as defence in depth, and return 404 rather than 403 so the endpoint does not confirm which identifiers exist.",
     fixLanguage: "python",
-    fix: `# BEFORE - trusts the path parameter, authorizes nothing
+    fix: `# BEFORE: trusts the path parameter, authorizes nothing
 @router.get("/api/v2/invoices/{invoice_id}")
 def get_invoice(invoice_id: int, user = Depends(current_user)):
     return db.query(Invoice).filter(Invoice.id == invoice_id).first()
 
 
-# AFTER - ownership scoped at the query, identifier is opaque
+# AFTER: ownership scoped at the query, identifier is opaque
 @router.get("/api/v2/invoices/{invoice_id}")
 def get_invoice(invoice_id: UUID, user: User = Depends(current_user)):
     invoice = (
@@ -325,7 +341,7 @@ def get_invoice(invoice_id: UUID, user: User = Depends(current_user)):
         raise HTTPException(status_code=404, detail="Not found")
     return InvoiceOut.model_validate(invoice)`,
     references: [
-      "OWASP API Security Top 10 — API1:2023 Broken Object Level Authorization",
+      "OWASP API Security Top 10: API1:2023 Broken Object Level Authorization",
       "CWE-639: Authorization Bypass Through User-Controlled Key",
       "CWE-284: Improper Access Control",
     ],
@@ -336,7 +352,7 @@ def get_invoice(invoice_id: UUID, user: User = Depends(current_user)):
     severity: "Critical",
     cvss: "9.8",
     vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    category: "A07:2021 — Identification and Authentication Failures",
+    category: "A07:2021 | Identification and Authentication Failures",
     asset: "Web Application · /account/reset/confirm",
     summary:
       "The multi-step password reset flow validates the one-time code in step two but does not bind that validation to step three. Submitting the final step directly with only an email address and a new password sets the credential without any possession check, allowing full pre-authentication account takeover of arbitrary users, including administrators.",
@@ -391,12 +407,12 @@ Set-Cookie: sid=<NEW-AUTHENTICATED-SESSION>; Path=/; HttpOnly
     remediation:
       "Hold reset state exclusively server-side. Issue a single-use, high-entropy token bound to the account, hashed at rest, with a short expiry, and require it on the commit step. Never accept a stage, step or status field from the client as an authorization decision. Invalidate all existing sessions on password change and re-challenge MFA before the credential is written.",
     fixLanguage: "python",
-    fix: `# BEFORE - client declares that it is verified
+    fix: `# BEFORE: client declares that it is verified
 if payload["reset_stage"] == "verified":
     set_password(payload["email"], payload["new_password"])
 
 
-# AFTER - server-side single-use token is the only proof of possession
+# AFTER: server-side single-use token is the only proof of possession
 record = db.get_reset_token(hash_token(payload["token"]))
 
 if (
@@ -414,7 +430,7 @@ record.used_at = utcnow()                    # burn the token
 revoke_all_sessions(record.user_id)          # kill attacker persistence
 db.commit()`,
     references: [
-      "OWASP Top 10 — A07:2021 Identification and Authentication Failures",
+      "OWASP Top 10: A07:2021 Identification and Authentication Failures",
       "CWE-640: Weak Password Recovery Mechanism for Forgotten Password",
       "CWE-841: Improper Enforcement of Behavioral Workflow",
     ],
@@ -431,8 +447,9 @@ export type Tool = {
 
 export type ToolCategory =
   | "Web & API"
-  | "Mobile / Android"
+  | "Mobile (Android & iOS)"
   | "Network & Recon"
+  | "Cloud & MS 365"
   | "DFIR & Monitoring"
   | "Languages"
   | "Frameworks & Data"
@@ -440,8 +457,9 @@ export type ToolCategory =
 
 export const toolCategories: ToolCategory[] = [
   "Web & API",
-  "Mobile / Android",
+  "Mobile (Android & iOS)",
   "Network & Recon",
+  "Cloud & MS 365",
   "DFIR & Monitoring",
   "Languages",
   "Frameworks & Data",
@@ -461,15 +479,16 @@ export const tools: Tool[] = [
   { name: "ParamSpider", category: "Web & API" },
   { name: "WPScan", category: "Web & API" },
 
-  { name: "Frida", category: "Mobile / Android", note: "Runtime instrumentation" },
-  { name: "Objection", category: "Mobile / Android" },
-  { name: "Apktool", category: "Mobile / Android" },
-  { name: "JADX", category: "Mobile / Android" },
-  { name: "MobSF", category: "Mobile / Android" },
-  { name: "ADB", category: "Mobile / Android" },
-  { name: "Proxifier", category: "Mobile / Android" },
-  { name: "mitmproxy", category: "Mobile / Android" },
-  { name: "LDPlayer / MuMu", category: "Mobile / Android", note: "Emulators" },
+  { name: "Frida", category: "Mobile (Android & iOS)", note: "Runtime instrumentation" },
+  { name: "Objection", category: "Mobile (Android & iOS)" },
+  { name: "Apktool", category: "Mobile (Android & iOS)" },
+  { name: "JADX", category: "Mobile (Android & iOS)" },
+  { name: "MobSF", category: "Mobile (Android & iOS)" },
+  { name: "ADB", category: "Mobile (Android & iOS)" },
+  { name: "Proxifier", category: "Mobile (Android & iOS)" },
+  { name: "mitmproxy", category: "Mobile (Android & iOS)" },
+  { name: "LDPlayer / MuMu", category: "Mobile (Android & iOS)", note: "Emulators" },
+  { name: "Burp Mobile Assistant", category: "Mobile (Android & iOS)", note: "iOS traffic" },
 
   { name: "Nmap", category: "Network & Recon" },
   { name: "Nessus", category: "Network & Recon" },
@@ -478,6 +497,14 @@ export const tools: Tool[] = [
   { name: "testssl.sh", category: "Network & Recon" },
   { name: "sslscan", category: "Network & Recon" },
   { name: "SecLists", category: "Network & Recon" },
+  { name: "CrackMapExec", category: "Network & Recon" },
+
+  { name: "ScubaGear", category: "Cloud & MS 365", note: "MS 365 baselines" },
+  { name: "Microsoft Secure Score", category: "Cloud & MS 365" },
+  { name: "ROADrecon", category: "Cloud & MS 365", note: "Entra ID recon" },
+  { name: "AzureHound", category: "Cloud & MS 365" },
+  { name: "ScoutSuite", category: "Cloud & MS 365" },
+  { name: "PowerShell / Graph API", category: "Cloud & MS 365" },
 
   { name: "Splunk", category: "DFIR & Monitoring" },
   { name: "Velociraptor", category: "DFIR & Monitoring" },
@@ -516,24 +543,28 @@ export const tools: Tool[] = [
 
 export const domains = [
   {
-    title: "Web Application Security",
-    body: "OWASP Top 10, business logic flaws, broken access control (IDOR), authentication & session management, CSRF, SSRF, XSS, SQL Injection, file upload & deserialization flaws.",
+    title: "Network VAPT",
+    body: "External and internal infrastructure enumeration, segmentation checks, open services and exposed management interfaces, SSL/TLS posture, host hardening, Active Directory security and privilege escalation paths.",
   },
   {
-    title: "API Security",
-    body: "OWASP API Security Top 10, BOLA / BOPLA / BFLA, JWT vulnerabilities, rate limiting & mass assignment, GraphQL & REST API fuzzing.",
+    title: "Mobile VAPT (Android & iOS)",
+    body: "SAST and DAST on both platforms, APK and IPA binary inspection, reverse engineering, SSL pinning and root / jailbreak bypass, insecure local storage, IPC exposure and API traffic interception.",
   },
   {
-    title: "Android Mobile Security",
-    body: "SAST & DAST, APK decompilation & reverse engineering, SSL pinning & root detection bypass, insecure data storage & IPC analysis.",
+    title: "Web VAPT",
+    body: "OWASP Top 10, authentication and session flaws, access control and IDOR, business logic abuse, SQL Injection, XSS, SSTI, SSRF, CSRF, file upload and deserialization flaws.",
   },
   {
-    title: "Network & Infrastructure",
-    body: "External/internal network enumeration, service exploitation, SSL/TLS misconfiguration auditing, Active Directory & privilege escalation fundamentals.",
+    title: "API VAPT",
+    body: "OWASP API Security Top 10, BOLA / IDOR, BFLA and BOPLA, JWT and token flaws, rate limiting and mass assignment, GraphQL introspection and REST endpoint fuzzing.",
+  },
+  {
+    title: "Cloud & MS 365 Security",
+    body: "Microsoft 365 tenant posture, Entra ID (Azure AD) identity and consent review, MFA and Conditional Access gaps, SharePoint / OneDrive / Exchange permission exposure, and cloud misconfigurations.",
   },
   {
     title: "Defensive, DFIR & Compliance",
-    body: "Incident response triage, PCAP & log analysis, disk/memory forensics, IAM strategy, HIPAA Security Rule & GRC basics.",
+    body: "Incident response triage, PCAP and log analysis, disk and memory forensics, IAM strategy, HIPAA Security Rule and GRC basics.",
   },
 ] as const;
 
@@ -553,7 +584,7 @@ export const certifications: Certification[] = [
   {
     name: "Certified Penetration Testing Specialist (CPTS) Path",
     issuer: "Hack The Box",
-    issued: "In progress — 14 / 28 modules completed as of Dec 2026",
+    issued: "In progress: 14 / 28 modules completed as of Dec 2026",
     status: "in-progress",
     progress: { done: 14, total: 28 },
     featured: true,
@@ -631,10 +662,12 @@ export const platforms = [
 ] as const;
 
 export const scopeOptions = [
-  "Web Application",
-  "REST / GraphQL API",
-  "Android Mobile",
-  "Full Audit (Web + API + Android + Network)",
+  "Network VAPT (External / Internal)",
+  "Mobile VAPT (Android & iOS)",
+  "Web Application VAPT",
+  "API VAPT (REST / GraphQL)",
+  "Cloud & MS 365 Security Assessment",
+  "Full Audit (Network + Mobile + Web + API + Cloud)",
 ] as const;
 
 export const sections = [

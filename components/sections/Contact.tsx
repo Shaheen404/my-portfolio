@@ -51,7 +51,7 @@ function validate(fields: Fields): Errors {
   }
 
   if (fields.message.trim().length < 20) {
-    errors.message = "Add a little detail — at least 20 characters.";
+    errors.message = "Add a little detail, at least 20 characters.";
   }
 
   return errors;
@@ -79,7 +79,7 @@ function CopyRow({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* Clipboard blocked — the link below still works. */
+      /* Clipboard blocked: the link below still works. */
     }
   };
 
@@ -152,7 +152,7 @@ export default function Contact() {
 
     setStatus("sending");
 
-    const subject = `VAPT Scope Inquiry — ${fields.scope}`;
+    const subject = `VAPT Scope Inquiry | ${fields.scope}`;
     const body = [
       `Name: ${fields.name}`,
       `Work Email: ${fields.email}`,
@@ -310,7 +310,7 @@ export default function Contact() {
                     >
                       {contact.formMode === "mailto"
                         ? "Your mail client should now be open with the inquiry drafted."
-                        : "Inquiry received — expect a reply shortly."}
+                        : "Inquiry received. Expect a reply shortly."}
                     </motion.p>
                   )}
                   {status === "error" && (

@@ -3,9 +3,15 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { deliverables, services, type Service } from "@/lib/data";
-import { cn, Reveal, Section } from "@/components/ui/Primitives";
+import {
+  cn,
+  Reveal,
+  RevealGroup,
+  RevealItem,
+  Section,
+} from "@/components/ui/Primitives";
 
-/* Minimal line icons — no stock graphics, stroke only. */
+/* Minimal line icons: no stock graphics, stroke only. */
 function ServiceIcon({ kind }: { kind: Service["icon"] }) {
   const common = {
     width: 22,
@@ -37,12 +43,22 @@ function ServiceIcon({ kind }: { kind: Service["icon"] }) {
       </svg>
     );
   }
-  if (kind === "android") {
+  if (kind === "mobile") {
     return (
       <svg {...common} aria-hidden>
-        <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-        <path d="M10.5 18.5h3" />
-        <path d="M9.5 6.5h5" />
+        <rect x="3" y="2.5" width="10" height="19" rx="2.5" />
+        <path d="M6.5 18.5h3" />
+        <path d="M5.5 6h5" />
+        <rect x="15" y="7" width="6" height="14" rx="1.6" />
+        <path d="M17 18.5h2" />
+      </svg>
+    );
+  }
+  if (kind === "cloud") {
+    return (
+      <svg {...common} aria-hidden>
+        <path d="M7 18.5h9.5a3.75 3.75 0 0 0 .45-7.47 5.5 5.5 0 0 0-10.5-1.2A4.14 4.14 0 0 0 7 18.5Z" />
+        <path d="M12 15.5v-4M10.2 13.1 12 11.3l1.8 1.8" />
       </svg>
     );
   }
@@ -62,7 +78,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   const [open, setOpen] = useState(index === 0);
 
   return (
-    <Reveal delay={index * 0.07}>
+    <RevealItem className="h-full">
       <div
         className={cn(
           "glass group h-full rounded-xl transition-colors duration-300",
@@ -145,7 +161,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           )}
         </AnimatePresence>
       </div>
-    </Reveal>
+    </RevealItem>
   );
 }
 
@@ -153,22 +169,23 @@ export default function Services() {
   return (
     <Section
       id="services"
-      eyebrow="VAPT Service Scopes & Deliverables"
+      eyebrow="Five VAPT Service Scopes & Deliverables"
       title={
         <>
-          Four scopes, one standard of evidence.{" "}
+          Five scopes, one standard of evidence: network, mobile, web, API and
+          cloud.{" "}
           <span className="text-ink-faint">
             Every finding proven, scored and fixed.
           </span>
         </>
       }
-      lead="Engagements run black-box, gray-box or white-box depending on scope. Remote-first and asynchronous, so time zones never gate the test window."
+      lead="Network infrastructure, Android and iOS mobile apps, web applications, REST and GraphQL APIs, and Microsoft 365 / cloud tenants. Engagements run black-box, gray-box or white-box depending on scope. Remote-first and asynchronous, so time zones never gate the test window."
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (
           <ServiceCard key={service.id} service={service} index={index} />
         ))}
-      </div>
+      </RevealGroup>
 
       {/* Deliverables */}
       <Reveal delay={0.1}>
@@ -178,9 +195,9 @@ export default function Services() {
             <p className="eyebrow">What Remote Clients Receive</p>
           </div>
 
-          <div className="grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
+          <RevealGroup className="grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-5">
             {deliverables.map((item, i) => (
-              <div
+              <RevealItem
                 key={item.title}
                 className="group relative bg-obsidian px-4 py-5 transition-colors duration-300 hover:bg-obsidian-raised"
               >
@@ -193,9 +210,9 @@ export default function Services() {
                 <p className="mt-2 text-[0.76rem] leading-relaxed text-ink-faint">
                   {item.body}
                 </p>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </Reveal>
     </Section>

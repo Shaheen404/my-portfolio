@@ -30,7 +30,7 @@ export default function Hero() {
       id="hero"
       className="relative flex min-h-screen items-center overflow-hidden px-5 pb-20 pt-28 sm:px-8 md:pb-24 md:pt-32"
     >
-      {/* 3D topology — sits behind the copy, offset right on desktop. */}
+      {/* 3D topology: sits behind the copy, offset right on desktop. */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center md:left-[42%] md:justify-start">
         <div className="relative h-[min(78vw,30rem)] w-[min(78vw,30rem)] opacity-70 md:h-[34rem] md:w-[34rem] md:opacity-100">
           <ShieldVisual />
@@ -53,6 +53,7 @@ export default function Hero() {
           <motion.div {...rise(0.05)} className="mb-6 flex flex-wrap items-center gap-2.5">
             <Pill tone="crimson">Offensive Security</Pill>
             <Pill tone="amber">VAPT Consultant</Pill>
+            <Pill>Network · Mobile · Web · API · Cloud</Pill>
             <span className="font-mono text-[0.68rem] tracking-[0.12em] text-ink-faint">
               {profile.location}
             </span>
@@ -79,8 +80,10 @@ export default function Hero() {
             <strong className="font-semibold text-ink-muted">
               2+ years of hands-on offensive security experience
             </strong>{" "}
-            leading VAPT engagements across web, API, Android, network and cloud
-            scope. Promoted from{" "}
+            leading VAPT engagements across five core scopes: network
+            infrastructure, mobile apps on Android and iOS, web applications,
+            REST and GraphQL APIs, and cloud with Microsoft 365 tenants.
+            Promoted from{" "}
             <span className="text-ink-muted">
               Cybersecurity Intern to Senior Penetration Tester
             </span>{" "}
@@ -153,12 +156,14 @@ export default function Hero() {
 
             <div className="relative aspect-square overflow-hidden rounded-xl border border-hairline bg-obsidian-raised">
               <Image
-                src="/profile.png"
+                src="/profile.webp"
                 alt="Muhammad Muzammal Shaheen"
                 fill
-                priority
-                sizes="(max-width: 1024px) 80vw, 24rem"
-                className="object-cover"
+                preload
+                fetchPriority="high"
+                quality={95}
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 24rem, 24rem"
+                className="object-cover object-top"
               />
               <div
                 aria-hidden

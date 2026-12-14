@@ -6,8 +6,8 @@ import ShieldFallback from "./ShieldFallback";
 
 /**
  * Three.js is pulled in only on the client, only after we have confirmed the
- * device can actually create a WebGL context. Devices that cannot — locked-down
- * corporate browsers, older mobiles, visitors who asked for reduced motion —
+ * device can actually create a WebGL context. Devices that cannot (locked-down
+ * corporate browsers, older mobiles, visitors who asked for reduced motion)
  * get the static SVG fallback and never download the 3D bundle at all.
  */
 const ShieldScene = dynamic(() => import("./ShieldScene"), {
@@ -48,7 +48,7 @@ function probe(): Capability {
 
   cached = {
     enabled: webgl && !reducedMotion && !lowCores,
-    /* Coarse pointers still get the scene — there is simply no cursor to
+    /* Coarse pointers still get the scene, there is simply no cursor to
        track, so the idle drift carries it, at a lower pixel ratio. */
     lowPower: coarsePointer,
   };

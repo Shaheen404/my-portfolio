@@ -16,7 +16,7 @@ export default function Footer() {
         <p className="font-mono text-[0.66rem] leading-relaxed text-ink-faint sm:text-right">
           All report extracts on this site are sanitized and NDA-safe.
           <br />
-          © {buildYear} — built with Next.js, Three.js & Tailwind.
+          © {buildYear}. Built with Next.js, Three.js & Tailwind.
         </p>
       </div>
     </footer>

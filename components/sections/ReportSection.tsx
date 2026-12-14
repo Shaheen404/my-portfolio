@@ -1,7 +1,12 @@
 "use client";
 
 import FindingViewer from "@/components/report/FindingViewer";
-import { Reveal, Section } from "@/components/ui/Primitives";
+import {
+  Reveal,
+  RevealGroup,
+  RevealItem,
+  Section,
+} from "@/components/ui/Primitives";
 
 export default function ReportSection() {
   return (
@@ -14,15 +19,14 @@ export default function ReportSection() {
           <span className="text-ink-faint">Sanitized, NDA-safe extracts.</span>
         </>
       }
-      lead="Two representative findings from real engagement patterns — a critical cross-tenant BOLA/IDOR on a REST API, and a pre-authentication account takeover via a broken password-reset state machine. Hosts, tokens and customer data are redacted; the methodology, scoring and remediation depth are exactly what lands in a client report."
+      lead="Two representative findings from real engagement patterns: a critical cross-tenant BOLA/IDOR on a REST API, and a pre-authentication account takeover via a broken password-reset state machine. Hosts, tokens and customer data are redacted; the methodology, scoring and remediation depth are exactly what lands in a client report."
       grid
     >
       <Reveal>
         <FindingViewer />
       </Reveal>
 
-      <Reveal delay={0.1}>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <RevealGroup className="mt-8 grid gap-4 sm:grid-cols-3" delay={0.05}>
           {[
             {
               title: "Reproducible, not asserted",
@@ -37,17 +41,16 @@ export default function ReportSection() {
               body: "Remediation arrives as a before/after diff in the stack you actually run, not a link to a generic cheat sheet.",
             },
           ].map((item) => (
-            <div key={item.title} className="glass rounded-xl p-5">
+            <RevealItem key={item.title} className="glass h-full rounded-xl p-5">
               <h4 className="text-[0.88rem] font-semibold leading-snug text-ink">
                 {item.title}
               </h4>
               <p className="mt-2 text-[0.78rem] leading-relaxed text-ink-faint">
                 {item.body}
               </p>
-            </div>
+            </RevealItem>
           ))}
-        </div>
-      </Reveal>
+      </RevealGroup>
     </Section>
   );
 }

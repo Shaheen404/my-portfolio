@@ -14,7 +14,7 @@ export default function Trajectory() {
       eyebrow="Career Trajectory & Impact"
       title={
         <>
-          From intern to lead tester in under two years —{" "}
+          From intern to lead tester in under two years:{" "}
           <span className="text-ink-faint">the engagements behind it.</span>
         </>
       }
@@ -29,7 +29,7 @@ export default function Trajectory() {
               Zerox Innovation Pvt. Ltd.
             </h3>
             <span className="font-mono text-[0.68rem] text-ink-faint">
-              Sep 2024 – Present
+              Sep 2024 to Present
             </span>
           </div>
 

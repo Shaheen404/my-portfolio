@@ -20,16 +20,21 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://muzammal-portfolio.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title:
-    "Muhammad Muzammal Shaheen — Senior Penetration Tester | Web, API & Android VAPT",
+    "Muhammad Muzammal Shaheen | Senior Penetration Tester: Network, Mobile, Web, API & Cloud VAPT",
   description:
-    "Senior Penetration Tester with 2+ years of hands-on offensive security experience across web applications, REST & GraphQL APIs, Android mobile apps, network infrastructure and cloud. Available for remote contract and scoped VAPT audits.",
+    "Senior Penetration Tester with 2+ years of hands-on offensive security experience across five core scopes: network infrastructure, Android and iOS mobile apps, web applications, REST & GraphQL APIs, and cloud with Microsoft 365 tenant security. Available for remote contract and scoped VAPT audits.",
   keywords: [
     "penetration tester",
     "VAPT",
+    "network VAPT",
     "web application pentesting",
     "API security",
     "OWASP API Security Top 10",
     "Android mobile security",
+    "iOS mobile security",
+    "Microsoft 365 security assessment",
+    "Entra ID security",
+    "cloud security assessment",
     "SAST",
     "DAST",
     "Burp Suite",
@@ -42,18 +47,18 @@ export const metadata: Metadata = {
   creator: "Muhammad Muzammal Shaheen",
   openGraph: {
     type: "website",
-    title: "Muhammad Muzammal Shaheen — Senior Penetration Tester",
+    title: "Muhammad Muzammal Shaheen | Senior Penetration Tester",
     description:
-      "Web, API & Android VAPT. Executive reporting, CVSS risk scoring, reproducible PoC chains and free verification re-tests.",
+      "Network, Mobile (Android & iOS), Web, API and Cloud / MS 365 VAPT. Executive reporting, CVSS risk scoring, reproducible PoC chains and free verification re-tests.",
     siteName: "Muhammad Muzammal Shaheen",
-    images: [{ url: "/profile.png", width: 400, height: 400 }],
+    images: [{ url: "/profile.webp", width: 2048, height: 2048 }],
   },
   twitter: {
     card: "summary",
-    title: "Muhammad Muzammal Shaheen — Senior Penetration Tester",
+    title: "Muhammad Muzammal Shaheen | Senior Penetration Tester",
     description:
-      "Web, API & Android VAPT. Available for remote contract audits.",
-    images: ["/profile.png"],
+      "Network, Mobile, Web, API and Cloud / MS 365 VAPT. Available for remote contract audits.",
+    images: ["/profile.webp"],
   },
   robots: { index: true, follow: true },
 };
